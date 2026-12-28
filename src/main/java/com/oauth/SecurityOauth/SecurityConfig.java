@@ -15,7 +15,10 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     @Bean
     SecurityFilterChain defaultSecuirtyFilterChain(HttpSecurity http) throws Exception{
-        http.csrf(AbstractHttpConfigurer::disable).authorizeHttpRequests(authorizeRequests -> authorizeRequests.anyRequest().authenticated()).formLogin(form -> form.defaultSuccessUrl("/hello",true));
+        http.csrf(AbstractHttpConfigurer::disable).authorizeHttpRequests(authorizeRequests -> authorizeRequests.anyRequest().authenticated())
+//                .formLogin(form -> form.defaultSuccessUrl("/hello",true))
+                .oauth2Login(oauth2 -> oauth2.defaultSuccessUrl("/hello",true));
+        ;
         return http.build();
     }
 }
